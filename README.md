@@ -1,0 +1,59 @@
+# hive-shape
+
+Structural code substrate for the hive ecosystem: rewrite-clj–based parsing,
+AST/CST navigation and editing, file-ops, ns-editing, effect scanning, and
+structural recipes.
+
+A shared **leaf**: `hive-knowledge` and `hive-carto` both depend on it, and it
+depends on neither.
+
+## Install
+
+```clojure
+io.github.hive-agi/hive-shape {:mvn/version "0.6.1"}
+```
+
+## Namespaces
+
+`hive-shape.*` — `parse.*`, `edit`, `nav`, `match`, `anchor`, `ns-spec`,
+`file-ops`, `source-exts`, `validate`, `effect-scan`, `recipe-*`, `project-edn`, …
+
+## Foreign language tiers
+
+hive-shape mounts as the `hive.shape` IAddon. It contributes no tool; what it
+contributes is the extension point.
+
+`hive-shape.lang.registry` maps a language keyword to a `LangTier`
+(`hive-shape.lang.schema`), the value a non-Clojure tier library publishes to
+say what it can do and by which name. A tier library registers from its own
+addon and the consumer asks hive-shape:
+
+```clojure
+(hive-shape.lang.registry/tier :go)
+(hive-shape.lang.registry/tier-for-path "cmd/main.go")
+```
+
+Entry points in a tier are SYMBOLS, not vars, so reading one costs a deref and
+nothing loads until the consumer resolves at call time.
+
+Clojure is deliberately **not** an entry. hive-shape *is* the Clojure tier and
+is reached by direct call; a registry entry is a tier hive-shape can only
+address as text plus an external formatter oracle. `hive-shape-go` is the first
+one (`hive.shape.go`).
+
+An entry belongs to the addon that registered it: `hive.shape` never clears the
+registry on shutdown, and a tier addon retracts only its own.
+
+## Deps
+
+Leaf deps only: `rewrite-clj`, `malli`, `hive-dsl`, `hive-weave`, `hive-addon`.
+No dependency on `hive-knowledge` or `hive-carto`.
+
+## Test
+
+    clojure -M:test
+
+## License
+
+[MIT + No Capture License 1.1](LICENSE) (`LicenseRef-MITNC-1.1`). Source-available,
+not OSI open source.

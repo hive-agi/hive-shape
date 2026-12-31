@@ -1,0 +1,72 @@
+{:paths ["src" "resources"]
+
+
+ ;; Leaf lib: pure :mvn/:git deps only (no :local/root in git). Every dep is a
+ ;; published leaf — hive-shape has NO dependency on hive-knowledge or hive-carto,
+ ;; so the cold suite resolves without any local.deps.edn override.
+ :deps {org.clojure/clojure {:mvn/version "1.12.8"}
+
+        ;; rewrite-clj — zipper-based Clojure AST/CST; the structural-editing substrate.
+        rewrite-clj/rewrite-clj {:mvn/version "1.3.59"}
+
+        ;; malli — schema layer (index-roots schema, house pin).
+        metosin/malli {:mvn/version "0.20.4"}
+
+        ;; NO logging library. hive-shape reports twelve things, all of them a
+        ;; caught exception, and it says them through hive-shape.log, which
+        ;; declares no :require at all. timbre used to be pinned here and cost
+        ;; every consumer of hive-shape.edit 2029 ms and 16 namespaces at load.
+        ;; A host that wants these lines in its own logging installs a sink.
+
+        ;; hive-dsl — Result monad, rescue/guard DSL, adt.
+        io.github.hive-agi/hive-dsl {:mvn/version "0.8.4"}
+
+        ;; hive-weave — bounded parallel execution (recipe-apply).
+        io.github.hive-agi/hive-weave {:mvn/version "0.4.10"}
+
+        ;; hive-addon - the standalone IAddon contract. hive-shape publishes
+        ;; itself as `hive.shape` and holds the foreign language-tier registry
+        ;; every non-Clojure tier addon registers into. Pinned to the version
+        ;; hive-carto resolves, so one IAddon reaches both.
+        io.github.hive-agi/hive-addon {:mvn/version "1.1.16"}}
+
+ :aliases
+ {:test {:extra-paths ["test"]
+         :extra-deps {io.github.cognitect-labs/test-runner
+                      {:git/tag "v0.5.1" :git/sha "dfb30dd"}
+                      org.clojure/test.check {:mvn/version "1.1.3"}
+                      ;; hive-test — trifecta / property / mutation facets.
+                      io.github.hive-agi/hive-test {:mvn/version "0.6.3"}
+                      ;; hive-schemas.test — schema-driven free coverage macros.
+                      io.github.hive-agi/hive-schemas {:mvn/version "0.2.6"}
+                      com.gfredericks/test.chuck {:mvn/version "0.2.15"}
+                      ;; cljfmt — TEST-ONLY, and it is the ORACLE, not a
+                      ;; dependency: kernel.emit-law-test/cljfmt-fixpoint-law
+                      ;; asserts that reformatting the kernel's output is a
+                      ;; no-op, which is what licenses emitting without it.
+                      ;; It is the single most expensive namespace on the emit
+                      ;; path to load, so it must never reach a consumer.
+                      dev.weavejester/cljfmt {:mvn/version "0.16.6"}}
+         :main-opts ["-m" "cognitect.test-runner"]
+         :exec-fn cognitect.test-runner.api/test}
+  ;; :recife — TLA+-style model checking (stateful/temporal plane), DEV/TEST only.
+  ;; hive-recife scoped to THIS alias only: recife vendors an OLD taoensso/encore
+  ;; that shadows the base pin (breaks timbre load), so it must stay off the main
+  ;; classpath. Run isolated: clojure -M:recife -e "(require ...)(run-tests ...)".
+  :recife {:extra-paths ["test-recife"]
+           :extra-deps {io.github.hive-agi/hive-recife {:mvn/version "0.2.5"}}}
+
+  :build {:deps {io.github.hive-agi/hive-build {:mvn/version "0.3.7"}}
+          :ns-default hive-build.api}
+
+  ;; :no-runner — blanks a preceding alias's :main-opts so a file or -e actually
+  ;; runs. `-M:test foo.clj` and `-M:test -e "..."` do NOT do what they look
+  ;; like: :test declares :main-opts, the extra args are APPENDED to it, and the
+  ;; full suite runs instead. A later alias's :main-opts wins, so name this one
+  ;; LAST:
+  ;;
+  ;;   clojure -M:test:no-runner script.clj
+  ;;   clojure -M:test:no-runner -e "(require 'x-test) (clojure.test/run-tests 'x-test)"
+  ;;
+  ;; To run ONE test namespace the runner's own flag is better: -M:test -n <ns>.
+  :no-runner {:main-opts []}}}

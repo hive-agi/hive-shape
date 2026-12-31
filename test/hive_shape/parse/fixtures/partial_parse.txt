@@ -1,0 +1,32 @@
+;; READ-SIDE GOLDEN FIXTURE — unreadable in the PER-FORM way only.
+;;
+;; Distinct from malformed.txt on purpose. malformed.txt has an unterminated
+;; string, which breaks the TOP-LEVEL parse, so nothing in it is addressable.
+;; This file is fully balanced; only one TOKEN is unreadable. That is the case
+;; file-outline's docstring makes a claim about:
+;;
+;;   "Per-form isolation: an unreadable top-level form (e.g. a multi-slash
+;;    symbol tools.reader rejects) throws inside describe-top-level-form.
+;;    Rescue it so ONLY that form is dropped, never every form in the file."
+;;
+;; The golden is what holds that claim to account: the neighbours must survive.
+
+(ns hive-shape.parse.fixtures.partial-parse)
+
+(defn before
+  "Balanced, readable, and BEFORE the bad token."
+  [x]
+  (inc x))
+
+(defn bad-token
+  "a/b/c is a multi-slash symbol; tools.reader rejects it."
+  [x]
+  (a/b/c x))
+
+(defn after
+  "Balanced, readable, and AFTER the bad token. If this is missing from the
+   outline, per-form isolation is not doing what the docstring says."
+  [x]
+  (dec x))
+
+(def trailing-const :still-here)

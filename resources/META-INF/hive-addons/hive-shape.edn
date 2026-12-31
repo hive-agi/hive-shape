@@ -1,0 +1,28 @@
+{:addon/id           "hive.shape"
+ :addon/kind         :addon
+ :addon/type         :native
+ :addon/init-ns      "hive-shape.shape-init"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:shape/substrate :shape/lang-tiers :health-reporting}
+ :addon/description  "Structural code substrate (rewrite-clj parse/AST/CST edits, file-ops, ns-editing, recipes) plus the foreign language-tier registry every non-Clojure tier registers into, sourced from hive-shape"
+
+ ;; The seam hive-shape opens. A tier library fills it by declaring
+ ;; :shape/lang-tier in its own :addon/capabilities and calling the named
+ ;; registry on init, which is exactly what hive-shape-go does.
+ ;;
+ ;; Declared HERE and not only in prose because hive-addon.extension derives
+ ;; over it: without this vector `hive.shape.go` is reported as :unconsumed,
+ ;; i.e. a capability nothing in the system can reach, and a vacant tier seam
+ ;; is invisible. The point is the machine-readable half of "how to plug in".
+ :addon/extension-points
+ [{:extension/capability  :shape/lang-tier
+   :extension/summary     "One non-Clojure language tier: how hive-shape parses, renders, edits, verifies and (optionally) indexes source in a language it does not itself implement."
+   :extension/port        "hive-shape.lang.schema/LangTier"
+   :extension/registry    "hive-shape.lang.registry/register!"
+   :extension/cardinality :cardinality/many
+   :extension/stability   :stability/stable
+   :extension/since       "0.4.147"
+   :extension/docs        "hive_shape/writing-a-tier.md"}]
+
+ :addon/maturity :beta
+ :addon/trust-class :foss}

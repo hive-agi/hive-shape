@@ -1,0 +1,78 @@
+{:defprotocol
+ {:form
+  (defprotocol
+   Store
+   (tick
+    [this]
+    "Advance the store by one tick and answer the new version of it.")),
+  :out
+  "(defprotocol Store\n  (tick [this]\n    \"Advance the store by one tick and answer the new version of it.\"))"},
+ :defrecord
+ {:form
+  (defrecord
+   Store
+   [clock]
+   port/Store
+   (tick
+    [_]
+    (throw
+     (ex-info
+      "the store cannot tick because the underlying clock has stopped"
+      {:store store, :reason :stopped})))),
+  :out
+  "(defrecord Store [clock]\n  port/Store\n  (tick [_]\n    (throw\n     (ex-info \"the store cannot tick because the underlying clock has stopped\"\n              {:store store :reason :stopped}))))"},
+ :deftype
+ {:form
+  (deftype
+   Store
+   [clock]
+   port/Store
+   (tick
+    [_]
+    (throw
+     (ex-info
+      "the store cannot tick because the underlying clock has stopped"
+      {:store store, :reason :stopped})))),
+  :out
+  "(deftype Store [clock]\n  port/Store\n  (tick [_]\n    (throw\n     (ex-info \"the store cannot tick because the underlying clock has stopped\"\n              {:store store :reason :stopped}))))"},
+ :extend-protocol
+ {:form
+  (extend-protocol
+   port/Store
+   Store
+   (tick
+    [_]
+    (throw
+     (ex-info
+      "the store cannot tick because the underlying clock has stopped"
+      {:store store, :reason :stopped})))),
+  :out
+  "(extend-protocol port/Store\n  Store\n  (tick [_]\n    (throw\n     (ex-info \"the store cannot tick because the underlying clock has stopped\"\n              {:store store :reason :stopped}))))"},
+ :extend-type
+ {:form
+  (extend-type
+   Store
+   port/Store
+   (tick
+    [_]
+    (throw
+     (ex-info
+      "the store cannot tick because the underlying clock has stopped"
+      {:store store, :reason :stopped})))),
+  :out
+  "(extend-type Store\n  port/Store\n  (tick [_]\n    (throw\n     (ex-info \"the store cannot tick because the underlying clock has stopped\"\n              {:store store :reason :stopped}))))"},
+ :reify
+ {:form
+  (reify
+   port/Store
+   (tick
+    [_]
+    (throw
+     (ex-info
+      "the store cannot tick because the underlying clock has stopped"
+      {:store store, :reason :stopped})))),
+  :out
+  "(reify port/Store\n  (tick [_]\n    (throw\n     (ex-info \"the store cannot tick because the underlying clock has stopped\"\n              {:store store :reason :stopped}))))"},
+ :short-method
+ {:form (reify port/Clock (now-millis [_] (get seed :now-millis))),
+  :out "(reify port/Clock\n  (now-millis [_] (get seed :now-millis)))"}}

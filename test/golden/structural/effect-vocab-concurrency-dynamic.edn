@@ -1,0 +1,8 @@
+{:eval :dynamic,
+ :future :concurrency,
+ :interop-thread nil,
+ :pmap :concurrency,
+ :pure-core-fn nil,
+ :requiring-resolve :dynamic,
+ :send-off :concurrency,
+ :still-state :state}

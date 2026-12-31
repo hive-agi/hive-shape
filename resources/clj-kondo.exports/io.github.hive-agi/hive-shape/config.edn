@@ -1,0 +1,4 @@
+;; clj-kondo config exported by hive-shape.
+{:hooks
+ {:analyze-call
+  {hive-shape.emit.code/code hive-shape.hooks.emit-code/code}}}

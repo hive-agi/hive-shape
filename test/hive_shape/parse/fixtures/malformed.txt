@@ -1,0 +1,32 @@
+;; READ-SIDE GOLDEN FIXTURE — DELIBERATELY UNREADABLE.
+;;
+;; Kept as .txt, never .clj: a malformed Clojure file on the test path is
+;; picked up by clj-kondo, by carto's index and by any tooling that walks the
+;; tree, so the corpus would break the repo it is meant to protect. The tests
+;; read it as a STRING, which is the same thing file-outline and extract-form
+;; receive in production.
+;;
+;; Three distinct unreadable shapes, so a fallback path cannot pass by
+;; handling only one of them.
+
+(ns hive-shape.parse.fixtures.malformed)
+
+(defn well-formed-before
+  "This one is complete, and a partial extractor should still find it."
+  [x]
+  (inc x))
+
+(defn multi-slash-symbol
+  "tools.reader rejects the token below; only THIS form should be lost."
+  [x]
+  (a/b/c x))
+
+(defn unbalanced-string
+  "The string literal never closes.
+  [x]
+  (str x))
+
+(defn truncated-at-eof
+  "The file ends mid-form, with two delimiters still open."
+  [x]
+  (let [y (inc x)

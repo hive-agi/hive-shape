@@ -1,0 +1,35 @@
+{:add-refer-noop
+ {:new-content
+  "(ns foo.bar\n  (:require [clojure.string :as str :refer [trim join split]]))\n\n(defn f [] :x)\n",
+  :changed? false,
+  :reason "refer(s) already present in clojure.string"},
+ :add-refer-symbol
+ {:new-content
+  "(ns foo.bar\n  (:require [clojure.string :as str :refer [trim]]))\n\n(defn f [] :x)\n",
+  :changed? true,
+  :reason "added :refer trim to clojure.string"},
+ :add-refer-vec
+ {:new-content
+  "(ns foo.bar\n  (:require [clojure.string :as str :refer [trim join]]))\n\n(defn f [] :x)\n",
+  :changed? true,
+  :reason "added :refer trim join to clojure.string"},
+ :add-require
+ {:new-content
+  "(ns foo.bar\n  (:require [clojure.string :as str]\n            [a.b :as b]))\n\n(defn f [] :x)\n",
+  :changed? true,
+  :reason "appended require"},
+ :remove-refer-all
+ {:new-content
+  "(ns foo.bar\n  (:require [clojure.string :as str]))\n\n(defn f [] :x)\n",
+  :changed? true,
+  :reason "removed :refer trim join split from clojure.string"},
+ :remove-refer-noop
+ {:new-content
+  "(ns foo.bar\n  (:require [clojure.string :as str]))\n\n(defn f [] :x)\n",
+  :changed? false,
+  :reason "no matching refer in clojure.string"},
+ :remove-refer-vec
+ {:new-content
+  "(ns foo.bar\n  (:require [clojure.string :as str :refer [join]]))\n\n(defn f [] :x)\n",
+  :changed? true,
+  :reason "removed :refer trim split from clojure.string"}}

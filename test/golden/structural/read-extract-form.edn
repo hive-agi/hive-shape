@@ -1,0 +1,71 @@
+{:by-line
+ {:form-str "(defmulti render\n  \"Dispatch on :kind.\"\n  :kind)",
+  :start-line 10,
+  :end-line 12,
+  :type :defmulti,
+  :name "render"},
+ :duplicate-name
+ {:form-str
+  "(defn twice\n  \"First definition — a name-based extract must pick a defined side, and the\n   golden is what pins WHICH.\"\n  [x]\n  (* 2 x))",
+  :start-line 12,
+  :end-line 16,
+  :type :defn,
+  :name "twice",
+  :dispatch nil},
+ :duplicate-name-collides
+ {:form-str
+  "(defn twice-it\n  \"Top-level defn colliding with the protocol method name above.\"\n  [x]\n  (* 2 x))",
+  :start-line 32,
+  :end-line 35,
+  :type :defn,
+  :name "twice-it",
+  :dispatch nil},
+ :foreign-defmethod
+ {:form-str
+  "(defmethod d/render :aliased [m] (str \"aliased:\" (:w m)))",
+  :start-line 12,
+  :end-line 12,
+  :type :defmethod,
+  :name "d/render",
+  :dispatch ":aliased"},
+ :local-defmethod
+ {:form-str "(defmulti render\n  \"Dispatch on :kind.\"\n  :kind)",
+  :start-line 10,
+  :end-line 12,
+  :type :defmulti,
+  :name "render",
+  :dispatch nil},
+ :missing-name {:error "No form found named 'no-such-form-anywhere'"},
+ :partial-after-bad-form
+ {:form-str
+  "(defn truncated-at-eof\n  \"The file ends mid-form, with two delimiters still open.\"\n  [x]\n  (let [y (inc x)",
+  :start-line 29,
+  :end-line 32,
+  :type :defn,
+  :name "truncated-at-eof",
+  :partial? true},
+ :partial-before-bad-form
+ {:form-str
+  "(defn well-formed-before\n  \"This one is complete, and a partial extractor should still find it.\"\n  [x]\n  (inc x))",
+  :start-line 14,
+  :end-line 17,
+  :type :defn,
+  :name "well-formed-before",
+  :partial? true},
+ :protocol-method
+ {:form-str
+  "(shape-of [this] [this opts] \"Return the shape descriptor.\")",
+  :start-line 14,
+  :end-line 14,
+  :type :defprotocol-method,
+  :name "shape-of",
+  :parent "Shaped",
+  :member? true},
+ :reader-conditional-branch
+ {:form-str
+  "(defn slurp-it\n     \"A whole top-level form that exists only on the :clj branch.\"\n     [path]\n     (slurp (io/file path)))",
+  :start-line 27,
+  :end-line 30,
+  :type :defn,
+  :name "slurp-it",
+  :dispatch nil}}

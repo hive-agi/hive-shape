@@ -1,0 +1,25 @@
+/target/
+/classes/
+.cpcache/
+.lsp/
+.clj-kondo/.cache/
+*.jar
+.DS_Store
+
+# Rolling release: version = 0.{minor}.{git-count}. A stray local `bump` writes
+# ./VERSION and would silently flip this lib to PINNED mode — keep it untracked.
+
+# clj-kondo --copy-configs re-imports this repo's OWN exported config from its own
+# classpath (resources/ is on :paths), so this copy regenerates on every classpath
+# refresh. Never track it: .clj-kondo/config.edn reads the export in resources/
+# directly, which is the single source.
+#
+# NARROW ON PURPOSE. Every OTHER directory under .clj-kondo/imports/ holds a
+# DEPENDENCY's exported config and IS tracked, so a clone lints identically
+# without a --copy-configs run first. Broadening this to .clj-kondo/imports/
+# would hide the next dependency export from `git add`, which is how
+# taoensso/encore's hook file went missing while its config.edn still named it.
+.clj-kondo/imports/io.github.hive-agi/hive-shape/
+
+# nREPL writes its port here on every server start.
+.nrepl-port

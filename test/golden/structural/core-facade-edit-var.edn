@@ -1,0 +1,6 @@
+{:first
+ {:marker :first,
+  :args [{:source "(def x 1)", :new-body "(def x 2)"}]},
+ :reloaded
+ {:marker :reloaded,
+  :args [{:source "(def x 1)", :new-body "(def x 2)"}]}}

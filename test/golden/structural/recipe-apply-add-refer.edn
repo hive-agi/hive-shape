@@ -1,0 +1,6 @@
+{:already-ok
+ "(ns demo.c\n  (:require [hive-dsl.result :as r :refer [ok]]))\n",
+ :no-refer
+ "(ns demo.a\n  (:require [hive-dsl.result :as r :refer [ok]]))\n",
+ :other-refer
+ "(ns demo.b\n  (:require [hive-dsl.result :as r :refer [err ok]]))\n"}

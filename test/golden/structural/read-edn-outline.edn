@@ -1,0 +1,261 @@
+{:ns nil,
+ :forms
+ [{:name ":edn-file",
+   :type :edn-file,
+   :line 1,
+   :col 1,
+   :private? false,
+   :docstring nil,
+   :body-str
+   ";; READ-SIDE GOLDEN FIXTURE for parse.edn/edn-outline.\n;; Shaped like a real deps.edn, because that is what the EDN outliner indexes:\n;; maven coordinates at several nesting depths, nested alias maps,"}
+  {:name ":paths",
+   :type :edn-vector,
+   :line 5,
+   :col 2,
+   :private? false,
+   :docstring nil,
+   :body-str "[\"src\" \"resources\"]"}
+  {:name ":mvn~repos",
+   :type :edn-map,
+   :line 7,
+   :col 2,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "{\"my-company\" {:url \"https://forge1.example.com/api/packages/hive-agi/maven\"}}"}
+  {:name ":mvn~repos>my-company",
+   :type :edn-map,
+   :line 7,
+   :col 14,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "{:url \"https://forge1.example.com/api/packages/hive-agi/maven\"}"}
+  {:name ":mvn~repos>my-company>:url",
+   :type :edn-entry,
+   :line 7,
+   :col 28,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "\"https://forge1.example.com/api/packages/hive-agi/maven\""}
+  {:name ":deps",
+   :type :edn-map,
+   :line 9,
+   :col 2,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "{org.clojure/clojure {:mvn/version \"1.12.5\"}\n        metosin/malli {:mvn/version \"0.20.1\"}\n        rewrite-clj/rewrite-clj {:mvn/version \"1.2.55\"}\n        io.github.hive-agi/hive-dsl {:mvn/version \"0.5.17\"}\n        ;; an exclusion vector, so a coordinate carries more than :mvn/version\n        uncomp"}
+  {:name ":deps>org.clojure~clojure",
+   :type :edn-coordinate,
+   :line 9,
+   :col 9,
+   :private? false,
+   :docstring nil,
+   :body-str "{:mvn/version \"1.12.5\"}"}
+  {:name ":deps>org.clojure~clojure>:mvn~version",
+   :type :edn-entry,
+   :line 9,
+   :col 30,
+   :private? false,
+   :docstring nil,
+   :body-str "\"1.12.5\""}
+  {:name ":deps>metosin~malli",
+   :type :edn-coordinate,
+   :line 10,
+   :col 9,
+   :private? false,
+   :docstring nil,
+   :body-str "{:mvn/version \"0.20.1\"}"}
+  {:name ":deps>metosin~malli>:mvn~version",
+   :type :edn-entry,
+   :line 10,
+   :col 24,
+   :private? false,
+   :docstring nil,
+   :body-str "\"0.20.1\""}
+  {:name ":deps>rewrite-clj~rewrite-clj",
+   :type :edn-coordinate,
+   :line 11,
+   :col 9,
+   :private? false,
+   :docstring nil,
+   :body-str "{:mvn/version \"1.2.55\"}"}
+  {:name ":deps>rewrite-clj~rewrite-clj>:mvn~version",
+   :type :edn-entry,
+   :line 11,
+   :col 34,
+   :private? false,
+   :docstring nil,
+   :body-str "\"1.2.55\""}
+  {:name ":deps>io.github.hive-agi~hive-dsl",
+   :type :edn-coordinate,
+   :line 12,
+   :col 9,
+   :private? false,
+   :docstring nil,
+   :body-str "{:mvn/version \"0.5.17\"}"}
+  {:name ":deps>io.github.hive-agi~hive-dsl>:mvn~version",
+   :type :edn-entry,
+   :line 12,
+   :col 38,
+   :private? false,
+   :docstring nil,
+   :body-str "\"0.5.17\""}
+  {:name ":deps>uncomplicate~deep-diamond",
+   :type :edn-coordinate,
+   :line 14,
+   :col 9,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "{:mvn/version \"0.47.1\"\n                                   :exclusions [org.bytedeco/mkl\n                                                org.bytedeco/mkl-platform]}"}
+  {:name ":deps>uncomplicate~deep-diamond>:mvn~version",
+   :type :edn-entry,
+   :line 14,
+   :col 36,
+   :private? false,
+   :docstring nil,
+   :body-str "\"0.47.1\""}
+  {:name ":deps>uncomplicate~deep-diamond>:exclusions",
+   :type :edn-vector,
+   :line 15,
+   :col 36,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "[org.bytedeco/mkl\n                                                org.bytedeco/mkl-platform]"}
+  {:name ":aliases",
+   :type :edn-map,
+   :line 18,
+   :col 2,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "{:test {:extra-paths [\"test\"]\n         :extra-deps {org.clojure/test.check {:mvn/version \"1.1.3\"}\n                      io.github.hive-agi/hive-test {:mvn/version \"0.3.15\"}}\n         :jvm-opts [\"-Xmx1500m\"]\n         :main-opts [\"-m\" \"cognitect.test-runner\"]}\n\n  :build {:deps {io.github.hive-agi/hive"}
+  {:name ":aliases>:test",
+   :type :edn-map,
+   :line 19,
+   :col 3,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "{:extra-paths [\"test\"]\n         :extra-deps {org.clojure/test.check {:mvn/version \"1.1.3\"}\n                      io.github.hive-agi/hive-test {:mvn/version \"0.3.15\"}}\n         :jvm-opts [\"-Xmx1500m\"]\n         :main-opts [\"-m\" \"cognitect.test-runner\"]}"}
+  {:name ":aliases>:test>:extra-paths",
+   :type :edn-vector,
+   :line 19,
+   :col 10,
+   :private? false,
+   :docstring nil,
+   :body-str "[\"test\"]"}
+  {:name ":aliases>:test>:extra-deps",
+   :type :edn-map,
+   :line 20,
+   :col 10,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "{org.clojure/test.check {:mvn/version \"1.1.3\"}\n                      io.github.hive-agi/hive-test {:mvn/version \"0.3.15\"}}"}
+  {:name ":aliases>:test>:extra-deps>org.clojure~test.check",
+   :type :edn-coordinate,
+   :line 20,
+   :col 23,
+   :private? false,
+   :docstring nil,
+   :body-str "{:mvn/version \"1.1.3\"}"}
+  {:name
+   ":aliases>:test>:extra-deps>org.clojure~test.check>:mvn~version",
+   :type :edn-entry,
+   :line 20,
+   :col 47,
+   :private? false,
+   :docstring nil,
+   :body-str "\"1.1.3\""}
+  {:name ":aliases>:test>:extra-deps>io.github.hive-agi~hive-test",
+   :type :edn-coordinate,
+   :line 21,
+   :col 23,
+   :private? false,
+   :docstring nil,
+   :body-str "{:mvn/version \"0.3.15\"}"}
+  {:name
+   ":aliases>:test>:extra-deps>io.github.hive-agi~hive-test>:mvn~version",
+   :type :edn-entry,
+   :line 21,
+   :col 53,
+   :private? false,
+   :docstring nil,
+   :body-str "\"0.3.15\""}
+  {:name ":aliases>:test>:jvm-opts",
+   :type :edn-vector,
+   :line 22,
+   :col 10,
+   :private? false,
+   :docstring nil,
+   :body-str "[\"-Xmx1500m\"]"}
+  {:name ":aliases>:test>:main-opts",
+   :type :edn-vector,
+   :line 23,
+   :col 10,
+   :private? false,
+   :docstring nil,
+   :body-str "[\"-m\" \"cognitect.test-runner\"]"}
+  {:name ":aliases>:build",
+   :type :edn-map,
+   :line 25,
+   :col 3,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "{:deps {io.github.hive-agi/hive-build {:mvn/version \"0.1.10\"}}\n          :ns-default hive-build.api}"}
+  {:name ":aliases>:build>:deps",
+   :type :edn-map,
+   :line 25,
+   :col 11,
+   :private? false,
+   :docstring nil,
+   :body-str
+   "{io.github.hive-agi/hive-build {:mvn/version \"0.1.10\"}}"}
+  {:name ":aliases>:build>:deps>io.github.hive-agi~hive-build",
+   :type :edn-coordinate,
+   :line 25,
+   :col 18,
+   :private? false,
+   :docstring nil,
+   :body-str "{:mvn/version \"0.1.10\"}"}
+  {:name
+   ":aliases>:build>:deps>io.github.hive-agi~hive-build>:mvn~version",
+   :type :edn-entry,
+   :line 25,
+   :col 49,
+   :private? false,
+   :docstring nil,
+   :body-str "\"0.1.10\""}
+  {:name ":aliases>:build>:ns-default",
+   :type :edn-entry,
+   :line 26,
+   :col 11,
+   :private? false,
+   :docstring nil,
+   :body-str "hive-build.api"}
+  {:name ":aliases>:no-runner",
+   :type :edn-map,
+   :line 29,
+   :col 3,
+   :private? false,
+   :docstring nil,
+   :body-str "{:main-opts []}"}
+  {:name ":aliases>:no-runner>:main-opts",
+   :type :edn-vector,
+   :line 29,
+   :col 15,
+   :private? false,
+   :docstring nil,
+   :body-str "[]"}],
+ :summary
+ {:total-forms 34,
+  :coordinate-count 8,
+  :map-count 9,
+  :max-nesting 4,
+  :loc 29}}

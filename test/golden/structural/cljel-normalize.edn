@@ -1,0 +1,5 @@
+{:char "(when (char-equal ch \\/) :slash)",
+ :clean "(defn safe [x] (inc (dec x)))",
+ :decr "(forward-line (-1 line))",
+ :incr "(dotimes [i (+1 level)] (recur))",
+ :mixed "(list (+1 a) (-1 b) \\/)"}

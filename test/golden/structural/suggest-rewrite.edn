@@ -1,0 +1,39 @@
+{:guard
+ {:new-body "(guard IOException nil (do-thing))",
+  :confidence 0.85,
+  :kind :guard,
+  :reason "typed"},
+ :needs-review
+ {:new-body nil,
+  :confidence 0.0,
+  :kind :needs-review,
+  :reason "complex"},
+ :rescue
+ {:new-body "(rescue nil (do-thing))",
+  :confidence 0.9,
+  :kind :rescue,
+  :reason "swallow"},
+ :rescue-log
+ {:new-body "(rescue-log \"handle\" nil (do-thing))",
+  :confidence 0.85,
+  :kind :rescue-log,
+  :reason "logged"},
+ :try-effect
+ {:new-body "(try-effect (do-thing))",
+  :confidence 0.9,
+  :kind :try-effect,
+  :reason "result"},
+ :try-result-derived
+ {:new-body "(r/try-effect* :save-user-failed (do-thing))",
+  :confidence 0.85,
+  :kind :try-result,
+  :reason "result-map",
+  :notes
+  "Auto-derived error category :save-user-failed from the enclosing fn name; adjust if a more specific tag fits."},
+ :try-result-placeholder
+ {:new-body "(r/try-effect* :TODO-category (do-thing) (more))",
+  :confidence 0.85,
+  :kind :try-result,
+  :reason "result-map",
+  :notes
+  "Replace the :TODO-category placeholder with a domain-specific error keyword before applying."}}

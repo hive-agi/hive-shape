@@ -1,0 +1,6 @@
+{:arbitrary-aliases ["src" "bench" "build"],
+ :dedup ["src" "test"],
+ :empty [],
+ :nil-input [],
+ :paths-only ["src" "resources"],
+ :test-dev ["src" "dev" "test"]}

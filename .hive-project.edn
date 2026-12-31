@@ -1,0 +1,6 @@
+{:project-id "hive-shape"
+ :parent "hive"
+ :description "Structural code substrate — rewrite-clj parsing/AST/CST edits, file-ops, ns-editing, effect-scan, recipes. Shared leaf under hive-knowledge + hive-carto."
+ :language :clojure
+ :tags ["leaf" "structural" "ast" "shape"]
+ :carto {:source-roots ["dev" "resources" "src" "test" "test-recife"]}}

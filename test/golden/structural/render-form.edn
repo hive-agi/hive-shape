@@ -1,0 +1,4 @@
+{:defn "(defn g\n  [x]\n  (inc x))",
+ :let "(let [a 1 b 2] (+ a b))",
+ :map "{:a 1 :b [2 3 4]}",
+ :nested "(when (pos? n) (do (step x) (recur (dec n))))"}
