@@ -53,6 +53,23 @@ No dependency on `hive-knowledge` or `hive-carto`.
 
     clojure -M:test
 
+<!-- addon-links:start -->
+## Connected addons
+
+These addons build on it:
+
+- [hive-shape-bash](https://github.com/hive-agi/hive-shape-bash): Shell as data: a pure Clojure parser for POSIX sh and bash, and an analysis of what a command runs, reads, writes and leaves in the background.
+- [hive-shape-dart](https://github.com/hive-agi/hive-shape-dart): Dart as data: a form vocabulary, value objects and edits verified by dart format, for hive-shape.
+- [hive-shape-elm](https://github.com/hive-agi/hive-shape-elm): Elm as data: a form vocabulary, value objects and an elm-format-verified renderer for hive-shape.
+- [hive-shape-go](https://github.com/hive-agi/hive-shape-go): Go as data: a form vocabulary, value objects and a gofmt-verified renderer for hive-shape.
+- [hive-shape-js](https://github.com/hive-agi/hive-shape-js): JavaScript and TypeScript as data: two language tiers for hive-shape.
+- [hive-shape-python](https://github.com/hive-agi/hive-shape-python): Python as data: a form vocabulary and value objects for hive-shape.
+- [hive-shape-rust](https://github.com/hive-agi/hive-shape-rust): Rust as data: a form vocabulary, value objects and a rustfmt-verified renderer for hive-shape.
+- [hive-shape-zig](https://github.com/hive-agi/hive-shape-zig): Zig as data: a form vocabulary, value objects and a zig-fmt-verified renderer for hive-shape.
+
+The [whole graph](https://github.com/hive-agi/.github/blob/main/skills/hive-addons/references/graph.md) shows how all hive addons connect.
+<!-- addon-links:end -->
+
 ## License
 
 [MIT + No Capture License 1.1](LICENSE) (`LicenseRef-MITNC-1.1`). Source-available,
